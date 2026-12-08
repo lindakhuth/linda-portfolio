@@ -22,11 +22,10 @@
 }
 
 .cs-heading {
-  font-family: 'Playfair Display', 'Times New Roman', serif;
-  font-weight: 500;
+  font-weight: 600;
   font-size: clamp(32px, 4.2vw, 56px);
   line-height: 1.1;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   color: var(--ink);
   margin: 0 0 var(--s-6);
 }
@@ -58,19 +57,16 @@
 }
 
 .cs-hero__title {
-  font-family: 'Playfair Display', 'Times New Roman', serif;
-  font-weight: 500;
+  font-weight: 700;
   font-size: clamp(40px, 4.2vw, 58px);
   line-height: 1.05;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
   color: var(--ink);
   margin: 0 0 var(--s-5);
 }
 
 .cs-hero__callout {
-  font-family: 'Playfair Display', 'Times New Roman', serif;
-  font-style: italic;
-  font-weight: 400;
+  font-weight: 500;
   font-size: clamp(20px, 2vw, 26px);
   line-height: 1.4;
   color: var(--matcha);
@@ -244,10 +240,10 @@
   gap: var(--s-2);
 }
 .cs-overview__num {
-  font-family: 'Playfair Display', serif;
-  font-weight: 500;
+  font-weight: 600;
   font-size: 48px;
   line-height: 1;
+  letter-spacing: -0.02em;
   color: var(--matcha);
   margin: 0;
 }
@@ -297,8 +293,7 @@
   background: var(--matcha);
 }
 .cs-card__num {
-  font-family: 'Playfair Display', serif;
-  font-weight: 500;
+  font-weight: 600;
   font-size: 14px;
   letter-spacing: 0.16em;
   color: var(--matcha);
@@ -312,10 +307,10 @@
   opacity: 0.85;
 }
 .cs-card__title {
-  font-family: 'Playfair Display', serif;
-  font-weight: 500;
+  font-weight: 600;
   font-size: clamp(17px, 1.35vw, 19px);
   line-height: 1.2;
+  letter-spacing: -0.015em;
   color: var(--ink);
   margin: 0;
   white-space: nowrap;
@@ -331,10 +326,9 @@
   margin: 0;
 }
 .cs-card__insight {
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
+  font-weight: 500;
   font-size: 15px;
-  line-height: 1.4;
+  line-height: 1.45;
   color: var(--matcha);
   border-top: 1px solid rgba(0,0,0,0.08);
   padding-top: var(--s-2);
@@ -365,10 +359,10 @@
   margin: 0;
 }
 .cs-result__title {
-  font-family: 'Playfair Display', serif;
-  font-weight: 500;
+  font-weight: 600;
   font-size: 20px;
   line-height: 1.25;
+  letter-spacing: -0.015em;
   color: var(--ink);
   margin: 0;
 }
@@ -393,18 +387,17 @@
 .cs-process__step:nth-child(even) .cs-process__mockup-wrap { order: 1; }
 
 .cs-process__num {
-  font-family: 'Playfair Display', serif;
-  font-weight: 500;
+  font-weight: 600;
   font-size: 14px;
   letter-spacing: 0.18em;
   color: var(--matcha);
   margin: 0 0 var(--s-2);
 }
 .cs-process__title {
-  font-family: 'Playfair Display', serif;
-  font-weight: 500;
+  font-weight: 600;
   font-size: clamp(24px, 2.4vw, 32px);
   line-height: 1.2;
+  letter-spacing: -0.02em;
   color: var(--ink);
   margin: 0 0 var(--s-3);
 }
@@ -454,11 +447,10 @@
   background: var(--matcha);
 }
 .cs-solution__lead {
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
+  font-weight: 500;
   font-size: clamp(18px, 1.8vw, 22px);
   line-height: 1.45;
-  color: var(--ink);
+  color: var(--matcha);
   margin: 0;
 }
 
@@ -478,18 +470,18 @@
   gap: var(--s-4);
 }
 .cs-reflection__list li {
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
+  font-weight: 500;
   font-size: clamp(18px, 1.8vw, 22px);
   line-height: 1.5;
-  color: var(--ink);
+  color: var(--matcha);
   padding-left: 24px;
   border-left: 2px solid var(--matcha);
 }
 .cs-reflection__decoration {
-  font-family: 'Playfair Display', serif;
+  font-weight: 700;
   font-size: clamp(180px, 22vw, 320px);
   line-height: 0.8;
+  letter-spacing: -0.04em;
   color: var(--matcha);
   opacity: 0.3;
   text-align: center;
