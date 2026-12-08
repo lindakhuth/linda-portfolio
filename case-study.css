@@ -34,6 +34,12 @@
   text-align: center;
 }
 
+/* When a section has no eyebrow (label is optional), give the heading
+   its own breathing room so the gap above it still feels intentional. */
+.cs-content > section > .cs-heading:first-child {
+  margin-top: var(--s-3);
+}
+
 /* ---------- Hero ---------- */
 .cs-hero {
   padding: 140px 0 120px;
