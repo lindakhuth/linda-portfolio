@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Grid Builder · Linda Khuth</title>
+  <meta name="description" content="A step-by-step tool that turns a grid's size and client type into an editable bill of materials, with live stock status and cost totals. MykroGrid internal tool." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="case-study.css" />
+
+  <style>
+    /* Grid Builder page-specific layout, scoped to this case study. */
+
+    /* Captions for images and the video */
+    .gb-caption {
+      font-family: 'Playfair Display', 'Times New Roman', serif;
+      font-style: italic;
+      font-size: 14px;
+      line-height: 1.5;
+      color: rgba(26, 26, 26, 0.6);
+      margin: 12px 0 0;
+      text-align: center;
+    }
+
+    /* Figures (image or video + caption) */
+    .gb-figure {
+      margin: 0 0 var(--s-6);
+    }
+    .gb-figure img,
+    .gb-figure video {
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+    }
+    .gb-figure img { cursor: zoom-in; }
+
+
+    /* Prose body copy */
+    .gb-body {
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--ink);
+      opacity: 0.9;
+      margin: 0 0 var(--s-3);
+      max-width: 68ch;
+    }
+
+    .gb-list {
+      margin: 0 0 var(--s-4);
+      padding-left: 24px;
+      max-width: 60ch;
+    }
+    .gb-list li {
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--ink);
+      opacity: 0.9;
+      margin-bottom: 8px;
+    }
+
+    /* Process section: numbered step list */
+    .gb-steps {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 var(--s-6);
+      counter-reset: step;
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-5);
+    }
+    .gb-steps li {
+      counter-increment: step;
+      padding-left: 56px;
+      position: relative;
+    }
+    .gb-steps li::before {
+      content: counter(step, decimal-leading-zero);
+      position: absolute;
+      left: 0;
+      top: 2px;
+      font-family: 'Playfair Display', 'Times New Roman', serif;
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--matcha);
+      letter-spacing: 0.08em;
+    }
+    .gb-steps h3 {
+      font-family: 'Playfair Display', 'Times New Roman', serif;
+      font-weight: 500;
+      font-size: 22px;
+      line-height: 1.3;
+      color: var(--ink);
+      margin: 0 0 8px;
+    }
+    .gb-steps p {
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--ink);
+      opacity: 0.85;
+      margin: 0;
+      max-width: 60ch;
+    }
+
+    /* Decisions / review tables */
+    .gb-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: var(--s-4) 0 var(--s-6);
+      background: #FAF8F4;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .gb-table th {
+      text-align: left;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink);
+      opacity: 0.75;
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      background: rgba(125, 155, 106, 0.08);
+      vertical-align: top;
+    }
+    .gb-table td {
+      padding: 16px 20px;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink);
+      vertical-align: top;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+    .gb-table tr:last-child td { border-bottom: 0; }
+    .gb-table td:first-child {
+      font-weight: 600;
+      width: 38%;
+    }
+
+    /* Pull quote */
+    .gb-quote {
+      font-family: 'Playfair Display', 'Times New Roman', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(22px, 2.4vw, 30px);
+      line-height: 1.4;
+      color: var(--matcha);
+      border-left: 3px solid var(--matcha);
+      padding: 8px 0 8px 24px;
+      margin: var(--s-6) 0;
+      max-width: 44ch;
+      quotes: none;
+    }
+
+    /* Flow section: five step images stacked vertically */
+    .gb-flow {
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-5);
+      margin: 0 0 var(--s-6);
+    }
+
+    /* Centered figure for standalone images at reading width */
+    .gb-figure--center {
+      max-width: 640px;
+      margin-left: auto;
+      margin-right: auto;
+      margin-top: var(--s-5);
+    }
+
+
+    /* Footnote */
+    .gb-footnote {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      line-height: 1.6;
+      color: rgba(26, 26, 26, 0.55);
+      margin-top: var(--s-8);
+      padding-top: var(--s-4);
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+      max-width: 60ch;
+    }
+
+    /* Responsive: table shifts to card layout */
+    @media (max-width: 600px) {
+      .gb-table thead { display: none; }
+      .gb-table tr {
+        display: block;
+        padding: 8px 0;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      }
+      .gb-table tr:last-child { border-bottom: 0; }
+      .gb-table td {
+        display: block;
+        padding: 6px 20px;
+        border: 0;
+      }
+      .gb-table td:first-child {
+        width: auto;
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--matcha);
+        opacity: 1;
+        padding-top: 14px;
+      }
+    }
+
+    /* Lightbox (same pattern as other case study pages) */
+    .lightbox-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-out;
+      padding: 24px;
+    }
+    .lightbox-overlay.active { display: flex; }
+    .lightbox-overlay img {
+      max-width: 90vw;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: 8px;
+      cursor: default;
+    }
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.95);
+      color: #1A1A1A;
+      border: 0;
+      font-size: 20px;
+      line-height: 1;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+      z-index: 10000;
+    }
+    .lightbox-nav:hover { background: #ffffff; transform: translateY(-50%) scale(1.05); }
+    .lightbox-overlay.has-siblings .lightbox-nav { display: flex; }
+    .lightbox-prev { left: 24px; }
+    .lightbox-next { right: 24px; }
+  </style>
+</head>
+<body>
+  <main class="cs-page">
+    <!-- ==================== HERO ==================== -->
+    <section class="cs-hero">
+      <div class="cs-hero__meta cs-fade">
+        <p class="cs-tags">INTERNAL TOOLS &middot; B2B SAAS &middot; WAREHOUSE</p>
+        <h1 class="cs-hero__title">Grid Builder</h1>
+        <blockquote class="cs-hero__callout">
+          A step-by-step tool that turns a grid&rsquo;s size and client type into an editable bill of materials, with live stock status and cost totals.
+        </blockquote>
+        <dl class="cs-hero__details">
+          <div><dt>Role</dt><dd>Sole product designer: research, flows, UI, prototype, handoff</dd></div>
+          <div><dt>Company</dt><dd>MykroGrid</dd></div>
+          <div><dt>Product</dt><dd>A tool inside MykroGrid&rsquo;s warehouse management system</dd></div>
+          <div><dt>Timeline</dt><dd>Late Aug to Sept 2025</dd></div>
+          <div><dt>Worked with</dt><dd>Our CTO and two developers</dd></div>
+          <div><dt>Tools</dt><dd>Figma, Figma Make</dd></div>
+          <div><dt>Status</dt><dd>Launched and used by the warehouse team</dd></div>
+        </dl>
+      </div>
+      <div class="cs-hero__mockup cs-fade">
+        <div class="cs-mockup cs-mockup--flush" data-placeholder="grid-builder-03-generation.png">
+          <img src="grid-builder-03-generation.png" alt="Grid Builder step 2, Generation: stock status on each item card and a live Grid Summary totaling cost as items are added." style="width: 100%; height: 100%; object-fit: cover; object-position: top;" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BODY ==================== -->
+    <div class="cs-body">
+      <div class="cs-content">
+        <!-- ---------- The problem ---------- -->
+        <section id="problem" class="cs-fade">
+          <p class="cs-eyebrow">THE PROBLEM</p>
+          <h2 class="cs-heading">The problem</h2>
+          <p class="gb-body">
+            Every new grid needs a full list of materials before it can be built: panels, inverters, batteries, wiring, grounding equipment, and logistics. Before Grid Builder, our CTO put together the list of specs and materials for each build himself, estimating from what past builds had needed.
+          </p>
+          <p class="gb-body">That made it hard to answer two questions quickly:</p>
+          <ul class="gb-list">
+            <li>What will this grid cost?</li>
+            <li>What do we already have, and what do we need to order?</li>
+          </ul>
+
+          <figure class="gb-figure">
+            <img src="grid-builder-01-bom-table.png" alt="The Bill of Materials table in the warehouse management system, listing every grid with its status and total cost." loading="lazy" />
+            <figcaption class="gb-caption">The Bill of Materials table: every grid with its status and total cost.</figcaption>
+          </figure>
+        </section>
+
+        <!-- ---------- Process ---------- -->
+        <section id="process" class="cs-fade">
+          <p class="cs-eyebrow">PROCESS</p>
+          <h2 class="cs-heading">Process</h2>
+          <ol class="gb-steps">
+            <li>
+              <h3>Base lists from our CTO.</h3>
+              <p>He gave me the base material lists, with preset quantities estimated from past builds. I decided how to group materials into categories (generation, wiring, grounding equipment, other/logistics) and designed the flow.</p>
+            </li>
+            <li>
+              <h3>Low-fi idea.</h3>
+              <p>I sketched the flow as a series of steps, one per material category, ending in a summary.</p>
+            </li>
+            <li>
+              <h3>Figma Make prototype.</h3>
+              <p>I used Figma Make to map the full flow quickly and test that the steps hung together. I demoed it in late August, then updated it after the Sept 4 review with typed quantities and procurement flags. Even then, every item was still entered by hand. Prototyping it showed how slow that was for a large grid, which helped push us toward preset quantities that fill in from the system size in the final UI.</p>
+            </li>
+            <li>
+              <h3>Final UI.</h3>
+              <p>I designed every screen and the reusable cards and stepper behind them, then handed them to two developers.</p>
+            </li>
+          </ol>
+
+          <figure class="gb-figure">
+            <video
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="auto"
+              aria-label="Figma Make prototype of Grid Builder after the Sept 4 review"
+            >
+              <source src="grid-builder-make-prototype.mp4" type="video/mp4" />
+            </video>
+            <figcaption class="gb-caption">The Figma Make prototype after the Sept 4 review. Quantities are still entered by hand.</figcaption>
+          </figure>
+        </section>
+
+        <!-- ---------- The final flow ---------- -->
+        <section id="flow" class="cs-fade">
+          <p class="cs-eyebrow">THE FINAL FLOW</p>
+          <h2 class="cs-heading">The final flow</h2>
+
+          <div class="gb-flow">
+            <figure class="gb-figure">
+              <img src="grid-builder-02-grid-info.png" alt="Grid Builder step 1, Grid Information: system size and client type fields that fill in a base list of materials." loading="lazy" />
+              <figcaption class="gb-caption">Step 1: Grid information. System size and client type fill in a base list of materials.</figcaption>
+            </figure>
+
+            <figure class="gb-figure">
+              <img src="grid-builder-03-generation.png" alt="Grid Builder step 2, Generation: item cards showing stock status and a Grid Summary that updates as items are added." loading="lazy" />
+              <figcaption class="gb-caption">Step 2: Generation. Wiring, grounding and logistics follow the same pattern: item cards with stock status, and a Grid Summary that updates as items are added.</figcaption>
+            </figure>
+          </div>
+
+          <figure class="gb-figure">
+            <img src="grid-builder-07a-summary-costs.png" alt="Grid Builder Summary: Project Information panel and full Cost Breakdown." loading="lazy" />
+            <figcaption class="gb-caption">The Summary: project info and a full cost breakdown.</figcaption>
+          </figure>
+
+          <figure class="gb-figure">
+            <img src="grid-builder-07b-summary-procurement.png" alt="Grid Builder Summary: items flagged for procurement, with a Complete Setup action that sends them to the warehouse." loading="lazy" />
+            <figcaption class="gb-caption">Out-of-stock items are flagged for procurement. Complete Setup sends them to the warehouse.</figcaption>
+          </figure>
+        </section>
+
+        <!-- ---------- Key design decisions ---------- -->
+        <section id="decisions" class="cs-fade">
+          <p class="cs-eyebrow">KEY DESIGN DECISIONS</p>
+          <h2 class="cs-heading">Key design decisions</h2>
+          <table class="gb-table">
+            <thead>
+              <tr>
+                <th>Decision</th>
+                <th>Why</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>One step per material category, with a progress stepper</td>
+                <td>A full bill of materials is long. Breaking it into generation, wiring, grounding, and logistics keeps each step short and shows where you are.</td>
+              </tr>
+              <tr>
+                <td>Grid info fills in the materials</td>
+                <td>Entering system capacity and client type up front fills in a base list of materials with preset quantities from past builds, so the team adjusts instead of starting from zero.</td>
+              </tr>
+              <tr>
+                <td>Stock status on every item card</td>
+                <td>Each card shows whether the item is in stock or needs ordering, so gaps are visible while planning, not after.</td>
+              </tr>
+              <tr>
+                <td>Running Grid Summary beside each step</td>
+                <td>Totals update as items change, so cost is never a surprise at the end.</td>
+              </tr>
+              <tr>
+                <td>Save &amp; Exit, with Draft status</td>
+                <td>Planning a grid can take more than one sitting. Drafts show up in the Bill of Materials table.</td>
+              </tr>
+              <tr>
+                <td>Custom items</td>
+                <td>Not every part is in inventory, so the team can add one-off items without leaving the flow.</td>
+              </tr>
+              <tr>
+                <td>Summary built for action</td>
+                <td>Project info, items by category, cost breakdown, and a Procurement Required list. Complete Setup sends requested items to the warehouse automatically.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <figure class="gb-figure gb-figure--center">
+            <img src="grid-builder-08-custom-item.png" alt="Add Custom Item modal: form fields for an item that isn't in inventory." loading="lazy" />
+            <figcaption class="gb-caption">Adding a custom item that isn&rsquo;t in inventory.</figcaption>
+          </figure>
+        </section>
+
+        <!-- ---------- The stakeholder review ---------- -->
+        <section id="review" class="cs-fade">
+          <p class="cs-eyebrow">THE STAKEHOLDER REVIEW</p>
+          <h2 class="cs-heading">The stakeholder review</h2>
+          <p class="gb-body">
+            I walked our CTO through the prototype on Sept 4, 2025. His feedback came from real orders, and I added two changes of my own:
+          </p>
+          <table class="gb-table">
+            <thead>
+              <tr>
+                <th>Change</th>
+                <th>Where it came from</th>
+                <th>Why</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Typed quantity field next to the +/- buttons</td>
+                <td>Stakeholder feedback</td>
+                <td>Large grids need numbers like 1,800 panels. Clicking + that many times doesn&rsquo;t work.</td>
+              </tr>
+              <tr>
+                <td>Items that need ordering are flagged, including custom items</td>
+                <td>My idea</td>
+                <td>Gaps show up while planning, not after.</td>
+              </tr>
+              <tr>
+                <td>Requested items go to the warehouse on Complete Setup</td>
+                <td>My idea</td>
+                <td>No separate request step. Finishing the plan sends what&rsquo;s needed to the warehouse automatically.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <blockquote class="gb-quote">
+            Test with real numbers. A pattern that works for 5 items breaks at 1,800.
+          </blockquote>
+        </section>
+
+        <!-- ---------- Outcome ---------- -->
+        <section id="outcome" class="cs-fade">
+          <p class="cs-eyebrow">OUTCOME</p>
+          <h2 class="cs-heading">Outcome</h2>
+          <p class="gb-body">
+            Grid Builder launched. The warehouse team used it to plan grids and see which materials needed ordering, so planning no longer depended on one person putting each list together. I was let go before I could measure results, so I don&rsquo;t have numbers on time saved.
+          </p>
+        </section>
+
+        <!-- ---------- What I'd do next ---------- -->
+        <section id="next" class="cs-fade">
+          <p class="cs-eyebrow">WHAT I&rsquo;D DO NEXT</p>
+          <h2 class="cs-heading">What I&rsquo;d do next</h2>
+          <ul class="gb-list">
+            <li><strong>Measure it.</strong> I don&rsquo;t have numbers on time saved. Next time I&rsquo;d set a baseline before launch, like how long a plan took before and after.</li>
+            <li><strong>Close the loop with the warehouse team.</strong> I&rsquo;d sit with them after launch to see where they still work around the tool.</li>
+          </ul>
+
+          <p class="gb-footnote">
+            Screens show sample data. Prices are in Nigerian naira (&#8358;), since MykroGrid built and ran grids in Nigeria.
+          </p>
+
+          <a href="index.html" class="cs-back">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Back to case studies</span>
+          </a>
+        </section>
+      </div>
+
+      <!-- Sticky side nav -->
+      <nav class="cs-sidenav" aria-label="Case study sections">
+        <a href="#problem" class="cs-sidenav__link">Problem</a>
+        <a href="#process" class="cs-sidenav__link">Process</a>
+        <a href="#flow" class="cs-sidenav__link">Final flow</a>
+        <a href="#decisions" class="cs-sidenav__link">Decisions</a>
+        <a href="#review" class="cs-sidenav__link">Review</a>
+        <a href="#outcome" class="cs-sidenav__link">Outcome</a>
+        <a href="#next" class="cs-sidenav__link">What&rsquo;s next</a>
+      </nav>
+    </div>
+  </main>
+
+  <!-- Floating bottom nav (shared with homepage) -->
+  <nav class="floating-nav" aria-label="Primary">
+    <a href="index.html" class="floating-nav__brand" aria-label="Linda Khuth home">LINDA KHUTH</a>
+    <ul class="floating-nav__links">
+      <li>
+        <a href="index.html#work">
+          <svg class="floating-nav__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="14" y="4" width="7" height="7" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="15" width="7" height="5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="14" y="15" width="7" height="5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span class="floating-nav__label">Case Studies</span>
+        </a>
+      </li>
+      <li>
+        <a href="about.html">
+          <svg class="floating-nav__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span class="floating-nav__label">About Me</span>
+        </a>
+      </li>
+      <li>
+        <a href="resume.pdf" target="_blank" rel="noopener noreferrer">
+          <svg class="floating-nav__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M15 3v4h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 12h7M8.5 15.5h7M8.5 19h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <span class="floating-nav__label">Resume</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.linkedin.com/in/linda-khuth/" target="_blank" rel="noopener noreferrer">
+          <svg class="floating-nav__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <span class="floating-nav__label">LinkedIn</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <script>
+    (() => {
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Highlight the current page's nav link. Case Studies stays active on both
+      // the homepage and any case study detail page.
+      (() => {
+        const raw = (location.pathname.split('/').pop() || 'index').toLowerCase();
+        const currentPage = raw.replace(/\.html$/, '');
+        const isAbout = currentPage === 'about';
+        document.querySelectorAll('.floating-nav__links a').forEach(link => {
+          const label = link.querySelector('.floating-nav__label')?.textContent?.trim();
+          if (isAbout && label === 'About Me') link.classList.add('nav--active');
+          else if (!isAbout && label === 'Case Studies') link.classList.add('nav--active');
+        });
+      })();
+
+      /* Fade-in on scroll with immediate above-the-fold check */
+      const faders = document.querySelectorAll('.cs-fade');
+      const markVisibleIfInView = () => {
+        const vh = window.innerHeight;
+        faders.forEach(el => {
+          if (el.classList.contains('is-visible')) return;
+          const r = el.getBoundingClientRect();
+          if (r.top < vh * 0.85 && r.bottom > 0) {
+            el.classList.add('is-visible');
+          }
+        });
+      };
+      if (reduced) {
+        faders.forEach(el => el.classList.add('is-visible'));
+      } else {
+        markVisibleIfInView();
+        if ('IntersectionObserver' in window) {
+          const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                fadeObserver.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+          faders.forEach(el => {
+            if (!el.classList.contains('is-visible')) fadeObserver.observe(el);
+          });
+        }
+        window.addEventListener('scroll', markVisibleIfInView, { passive: true });
+      }
+
+      /* Scroll spy for sidenav */
+      const sections = document.querySelectorAll('.cs-content > section[id]');
+      const navLinks = document.querySelectorAll('.cs-sidenav__link');
+      if (sections.length && navLinks.length) {
+        const linkById = {};
+        navLinks.forEach(a => {
+          const id = a.getAttribute('href').slice(1);
+          linkById[id] = a;
+        });
+        const setActive = (id) => {
+          navLinks.forEach(a => a.classList.remove('is-active'));
+          if (linkById[id]) linkById[id].classList.add('is-active');
+        };
+        const updateSpy = () => {
+          const anchor = window.innerHeight * 0.3;
+          let currentId = sections[0].id;
+          sections.forEach(s => {
+            if (s.getBoundingClientRect().top <= anchor) currentId = s.id;
+          });
+          setActive(currentId);
+        };
+        updateSpy();
+        window.addEventListener('scroll', updateSpy, { passive: true });
+        window.addEventListener('resize', updateSpy);
+      }
+    })();
+  </script>
+
+  <!-- Lightbox overlay -->
+  <div class="lightbox-overlay" id="lightbox">
+    <button class="lightbox-nav lightbox-prev" aria-label="Previous image">&larr;</button>
+    <img id="lightbox-img" src="" alt="" />
+    <button class="lightbox-nav lightbox-next" aria-label="Next image">&rarr;</button>
+  </div>
+  <script>
+    (() => {
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const prevBtn = lightbox?.querySelector('.lightbox-prev');
+      const nextBtn = lightbox?.querySelector('.lightbox-next');
+      if (!lightbox || !lightboxImg) return;
+
+      const images = Array.from(document.querySelectorAll('main img'));
+      let currentIndex = -1;
+      if (images.length > 1) lightbox.classList.add('has-siblings');
+
+      const showAt = (index) => {
+        if (!images.length) return;
+        currentIndex = ((index % images.length) + images.length) % images.length;
+        const img = images[currentIndex];
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+      };
+      const open = (index) => { showAt(index); lightbox.classList.add('active'); };
+      const close = () => lightbox.classList.remove('active');
+
+      images.forEach((img, i) => {
+        img.style.cursor = 'zoom-in';
+        img.addEventListener('click', () => open(i));
+      });
+      prevBtn?.addEventListener('click', (e) => { e.stopPropagation(); showAt(currentIndex - 1); });
+      nextBtn?.addEventListener('click', (e) => { e.stopPropagation(); showAt(currentIndex + 1); });
+
+      lightbox.addEventListener('click', (e) => { if (e.target === lightbox) close(); });
+      document.addEventListener('keydown', (e) => {
+        if (!lightbox.classList.contains('active')) return;
+        if (e.key === 'Escape') close();
+        else if (e.key === 'ArrowLeft' && images.length > 1) showAt(currentIndex - 1);
+        else if (e.key === 'ArrowRight' && images.length > 1) showAt(currentIndex + 1);
+      });
+    })();
+  </script>
+</body>
+</html>
