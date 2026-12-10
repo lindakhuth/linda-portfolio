@@ -315,13 +315,10 @@
 .cs-card__title {
   font-weight: 600;
   font-size: clamp(17px, 1.35vw, 19px);
-  line-height: 1.2;
+  line-height: 1.25;
   letter-spacing: -0.015em;
   color: var(--ink);
   margin: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 .cs-card__body {
   font-family: 'Inter', sans-serif;
@@ -349,7 +346,7 @@
   border-radius: 12px;
 }
 .cs-goal::before { display: none; }
-.cs-goal .cs-card__title { font-size: 22px; white-space: normal; overflow: visible; text-overflow: clip; }
+.cs-goal .cs-card__title { font-size: 22px; }
 
 /* Result cards: icon + statement + supporting, same background as challenge cards */
 .cs-result {
